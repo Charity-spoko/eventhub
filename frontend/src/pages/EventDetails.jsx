@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
@@ -15,12 +15,9 @@ const EventDetails = () => {
   const [userRsvp, setUserRsvp] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    fetchEventDetails();
-  }, [id]);
+  
 
-  const fetchEventDetails = async () => {
+  const fetchEventDetails = useCallback (async () => {
     try {
       const [eventRes, rsvpRes, userRsvpRes] = await Promise.all([
         api.get(`/api/events/${id}`),
@@ -36,7 +33,11 @@ const EventDetails = () => {
     } finally {
       setLoading(false);
     }
-  };
+  },[id]);
+
+  useEffect(() => {
+    fetchEventDetails();
+  }, [fetchEventDetails]);
 
   const handleDelete = async () => {
     try {

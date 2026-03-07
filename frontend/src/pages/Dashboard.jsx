@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import EventCard from '../components/EventCard';
@@ -9,12 +9,8 @@ const Dashboard = () => {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const { user } = useContext(AuthContext);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    fetchEvents();
-  }, [activeTab]);
-
-  const fetchEvents = async () => {
+  
+  const fetchEvents = useCallback(async () => {
     setLoading(true);
     try {
       let response;
@@ -31,7 +27,11 @@ const Dashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [activeTab]);
+
+  useEffect(() =>{
+    fetchEvents();
+  }, [fetchEvents]);
 
   return (
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '2rem' }}>
