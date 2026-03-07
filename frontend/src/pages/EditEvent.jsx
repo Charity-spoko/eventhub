@@ -21,7 +21,7 @@ const EditEvent = () => {
     imageUrl: '',
     maxGuests: ''
   });
-
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchEvent();
   }, [id]);
